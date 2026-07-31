@@ -83,6 +83,7 @@ router.get("/", authMiddleware, async (req, res) => {
         earned,
         defined,
         rarestTrophies: rarest.map((ut) => ({
+            gameId: ut.trophy?.game?.id ?? null,
             name: ut.trophy?.name ?? "Trofeo",
             type: ut.trophy?.type ?? "bronze",
             iconUrl: ut.trophy?.iconUrl ?? null,
@@ -91,6 +92,7 @@ router.get("/", authMiddleware, async (req, res) => {
             earnedAt: ut.earnedAt,
         })),
         recentTrophies: recent.map((ut) => ({
+            gameId: ut.trophy?.game?.id ?? null,
             name: ut.trophy?.name ?? "Trofeo",
             type: ut.trophy?.type ?? "bronze",
             iconUrl: ut.trophy?.iconUrl ?? null,
