@@ -13,10 +13,27 @@ import friendRoutes from './routes/friendsRoutes'
 
 dotenv.config()
 
+const origenesPermitidos = (
+    process.env.FRONTEND_URLS ?? "http://localhost4200"
+).split(",")
+    .map((url) => url.trim());
+
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors())
+app.use(
+    cors({
+        origin: (origin, callback) => {
+            // Sin origin = requests server-to-server, curl, Postman: los dejamos pasar.
+            if (!origin || origenesPermitidos.includes(origin)) {
+                callback(null, true);
+            } else {
+                callback(new Error(`Origen no permitido por CORS: ${origin}`));
+            }
+        },
+    })
+);
 app.use(express.json());
 
 app.get("/health", (_req, res) => {
@@ -38,7 +55,6 @@ app.use(errorHandler)
 async function startServer() {
     try {
         await sequelize.authenticate();
-        await sequelize.sync({ alter: true });
         console.log("Conexion a la base de datos establecida correctamente y sincronizada");
 
         app.listen(PORT, () => {

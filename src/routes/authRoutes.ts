@@ -88,4 +88,26 @@ router.post("/psn/link", authMiddleware, async (req, res) => {
     res.json({ message: "Cuenta de PSN vinculada correctamente", psnLinked: true });
 });
 
+router.put('/password', authMiddleware, async (req, res) => {
+    const { currentPassword, newPassword } = req.body
+
+    if (!currentPassword || !newPassword) {
+        throw new AppError("Faltan datos", 400);
+    }
+    if (newPassword.length < 6) {
+        throw new AppError("La contraseña nueva debe tener al menos 6 caracteres", 400);
+    }
+
+    const user = await User.findByPk(req.userId);
+    if (!user) throw new AppError("Usuario no encontrado", 404);
+
+    const valida = await bcrypt.compare(currentPassword, user.passwordHash);
+    if (!valida) throw new AppError("La contraseña actual no es correcta", 401);
+
+    const nuevoHash = await bcrypt.hash(newPassword, 10);
+    await user.update({ passwordHash: nuevoHash });
+
+    res.json({ message: "Contraseña actualizada" });
+})
+
 export default router;

@@ -50,4 +50,27 @@ router.get("/status", authMiddleware, async (req, res) => {
     });
 });
 
+/**
+ * GET /sync/new-trophies
+ * Devuelve los trofeos detectados en la última sincronización y los borra
+ * de la DB al hacerlo: es "leer y marcar como visto" en un solo paso, para
+ * que no vuelvan a aparecer si el usuario refresca la página después.
+ */
+router.get("/new-trophies", authMiddleware, async (req, res) => {
+    const user = await User.findByPk(req.userId, {
+        attributes: ["lastSyncNewTrophies"],
+    });
+    if (!user) throw new AppError("Usuario no encontrado", 404);
+
+    const trofeos = user.lastSyncNewTrophies
+        ? JSON.parse(user.lastSyncNewTrophies)
+        : [];
+
+    if (trofeos.length) {
+        await User.update({ lastSyncNewTrophies: null }, { where: { id: req.userId } });
+    }
+
+    res.json(trofeos);
+});
+
 export default router;

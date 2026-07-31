@@ -5,6 +5,7 @@ import Trophy from "./Trophy";
 import UserGame from "./UserGame";
 import UserTrophy from "./UserTrophy";
 import Friend from "./Friend";
+import PlatinumGuide from "./PlatinumGuide";
 
 // Un juego tiene muchos trofeos
 Game.hasMany(Trophy, { foreignKey: "gameId", as: "trophies", onDelete: "CASCADE" });
@@ -29,4 +30,4 @@ Trophy.hasMany(UserTrophy, { foreignKey: "trophyId", as: "userTrophies" });
 User.hasMany(Friend, { foreignKey: "userId", as: "friends", onDelete: "CASCADE" });
 Friend.belongsTo(User, { foreignKey: "userId" });
 
-export { sequelize, User, Game, Trophy, UserGame, UserTrophy, Friend };
+export { sequelize, User, Game, Trophy, UserGame, UserTrophy, Friend, PlatinumGuide };

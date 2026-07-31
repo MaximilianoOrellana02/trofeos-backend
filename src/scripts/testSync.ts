@@ -9,7 +9,6 @@ dotenv.config();
 async function main() {
     // 1. Conectamos y nos aseguramos de que las tablas existan
     await sequelize.authenticate();
-    await sequelize.sync({ alter: true });
     console.log("✅ DB conectada");
 
     // 2. Buscamos (o creamos) un usuario de prueba

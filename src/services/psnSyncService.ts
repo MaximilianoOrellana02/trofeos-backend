@@ -337,12 +337,8 @@ export async function smartSync(userId: string, force = false): Promise<SmartSyn
     const check = await canSync(userId, force);
 
     if (!check.ok) {
-        if (check.reason === "throttled") {
-            return { status: "throttled", minutesAgo: check.minutesAgo };
-        }
-        if (check.reason === "not_linked") {
-            return { status: "not_linked" };
-        }
+        if (check.reason === "throttled") return { status: "throttled", minutesAgo: check.minutesAgo };
+        if (check.reason === "not_linked") return { status: "not_linked" };
         return { status: "already_running" };
     }
 
@@ -353,10 +349,19 @@ export async function smartSync(userId: string, force = false): Promise<SmartSyn
 
     try {
         const result = await syncUserTrophies(userId);
-        await user.update({ isSyncing: false, lastFullSyncAt: new Date() });
+
+        await user.update({
+            isSyncing: false,
+            lastFullSyncAt: new Date(),
+            // Guardamos los trofeos nuevos para que el frontend los muestre.
+            // Si no hubo ninguno, guardamos null en vez de un array vacío.
+            lastSyncNewTrophies: result.newlyEarned.length
+                ? JSON.stringify(result.newlyEarned)
+                : null,
+        });
+
         return { status: "completed", ...result };
     } catch (error) {
-        // Liberamos el lock aunque falle. Sin esto, el usuario queda trabado para siempre.
         await user.update({ isSyncing: false });
         throw error;
     }

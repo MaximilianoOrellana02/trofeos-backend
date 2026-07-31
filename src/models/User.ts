@@ -16,6 +16,7 @@ class User extends Model {
     declare psnTrophyLevel: number | null;
     declare psnAvatarUrl: string | null;
     declare psnNpssoLinkedAt: Date | null;
+    declare lastSyncNewTrophies: string | null
 }
 
 User.init(
@@ -34,6 +35,7 @@ User.init(
         psnTrophyLevel: { type: DataTypes.INTEGER, allowNull: true },
         psnAvatarUrl: { type: DataTypes.TEXT, allowNull: true },
         psnNpssoLinkedAt: { type: DataTypes.DATE, allowNull: true },
+        lastSyncNewTrophies: { type: DataTypes.TEXT, allowNull: true },
     },
     { sequelize, modelName: "User", tableName: "users", timestamps: true }
 );

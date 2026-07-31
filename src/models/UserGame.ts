@@ -12,6 +12,7 @@ class UserGame extends Model {
     declare earnedPlatinum: number;
     declare lastPlayedAt: Date | null;
     declare lastSyncedAt: Date | null;
+    declare isGoal: boolean
 }
 
 UserGame.init(
@@ -26,6 +27,7 @@ UserGame.init(
         earnedPlatinum: { type: DataTypes.INTEGER, defaultValue: 0 },
         lastPlayedAt: { type: DataTypes.DATE, allowNull: true },
         lastSyncedAt: { type: DataTypes.DATE, allowNull: true },
+        isGoal: { type: DataTypes.BOOLEAN, defaultValue: false },
     },
     {
         sequelize,

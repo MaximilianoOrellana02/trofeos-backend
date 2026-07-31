@@ -24,8 +24,8 @@ router.get("/", authMiddleware, async (req, res) => {
             { model: Trophy, as: "trophy", include: [{ model: Game, as: "game" }] },
         ],
         order: [["earnedAt", "DESC"]],
-        limit: 10,
-    })
+        limit: 5,
+    });
 
     // Totales de trofeos ganados por tipo
     const earned = { bronze: 0, silver: 0, gold: 0, platinum: 0 };
@@ -61,7 +61,7 @@ router.get("/", authMiddleware, async (req, res) => {
             },
         ],
         order: [[{ model: Trophy, as: "trophy" }, "rarity", "ASC"]],
-        limit: 10,
+        limit: 5,
     });
 
     res.json({
